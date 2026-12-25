@@ -1,9 +1,12 @@
 import { FlatList, View, StyleSheet, Pressable, Text } from 'react-native';
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-native';
+import { useDebouncedCallback } from 'use-debounce';
 import { Button, Menu, PaperProvider } from 'react-native-paper';
 import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem';
-import { useNavigate } from 'react-router-native';
+import TextInput from './TextInput';
+import TextInputLabel from './TextInputLabel';
 
 const styles = StyleSheet.create({
   separator: {
@@ -30,7 +33,13 @@ const MenuAnchor = ({ openMenu, order, setOrder }) => {
   </View>
 }
 
-const HeaderComponent = ({order, setOrder}) => {
+const HeaderComponent = ({order, setOrder, setSearchKeyword}) => {
+  const [searchInput, setSearchInput] = useState('')
+  const debouncedSearch = useDebouncedCallback((input) => setSearchKeyword(input), 500);
+  const changeSearch = (input) => {
+    setSearchInput(input)
+    debouncedSearch(input)
+  }
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuKey, setMenuKey] = useState(0);
   const openMenu = () => {
@@ -39,28 +48,43 @@ const HeaderComponent = ({order, setOrder}) => {
   };
   const closeMenu = () => setMenuOpen(false);
 
-  return <Menu key={menuKey} visible={menuOpen} onDismiss={closeMenu} mode='flat'
-          anchor={<MenuAnchor openMenu={openMenu} order={order} setOrder={setOrder} />}>
-    {Object.entries(orderTextbyOrderName).map(([orderName, orderText]) =>{
-      return <Menu.Item
-        onPress={() => {
-          setOrder(orderName);
-          closeMenu();
-        }}
-        title={orderText}
-        key={orderName}
-      />
-    })}
-  </Menu>
+  return (
+    <View>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <TextInputLabel>Search</TextInputLabel>
+        <TextInput
+          value={searchInput}
+          onChangeText={changeSearch}
+          flexDirection='row'
+        />
+      </View>
+      <Menu key={menuKey} visible={menuOpen} onDismiss={closeMenu} mode='flat'
+            anchor={<MenuAnchor openMenu={openMenu} order={order} setOrder={setOrder} />}>
+        {Object.entries(orderTextbyOrderName).map(([orderName, orderText]) =>{
+          return <Menu.Item
+            onPress={() => {
+              setOrder(orderName);
+              closeMenu();
+            }}
+            title={orderText}
+            key={orderName}
+          />
+        })}
+      </Menu>
+    </View>
+  )
 }
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
-export const RepositoryListContainer = ({repositories, order, setOrder}) => {
+export const RepositoryListContainer = ({repositories, order, setOrder, setSearchKeyword}) => {
   const repositoryNodes = repositories?.edges ? repositories.edges.map(edge => edge.node) : [];
   const navigate = useNavigate()
   const onPress = (id) => navigate(`/${id}`)
-  const header = useMemo(() => <HeaderComponent order={order} setOrder={setOrder}/>, [order, setOrder])
+  const header = useMemo(
+    () => <HeaderComponent order={order} setOrder={setOrder} setSearchKeyword={setSearchKeyword}/>,
+    [order, setOrder, setSearchKeyword]
+  )
 
   return (
     <FlatList
@@ -80,10 +104,14 @@ export const RepositoryListContainer = ({repositories, order, setOrder}) => {
 
 const RepositoryList = () => {
   const [order, setOrder] = useState('latest')
-  const { repositories } = useRepositories(order);
+  const [searchKeyword, setSearchKeyword] = useState('')
+  const { repositories } = useRepositories(order, searchKeyword);
 
   return <PaperProvider>
-    <RepositoryListContainer repositories={repositories} order={order} setOrder={setOrder}/>
+    <RepositoryListContainer
+      repositories={repositories}
+      order={order} setOrder={setOrder}
+      setSearchKeyword={setSearchKeyword}/>
   </PaperProvider>
 };
 

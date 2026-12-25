@@ -18,14 +18,18 @@ const styles = StyleSheet.create({
   }
 });
 
-const TextInput = ({ errors, style, ...props }) => {
+const TextInput = ({ errors, style, flexDirection, ...props }) => {
   const inputStyle = [
     styles.input,
     errors && styles.error,
     style
   ];
+  const viewStyle = []
+  if (flexDirection === 'row') {
+    viewStyle.push({ flex: 1 })
+  }
 
-  return <View>
+  return <View style={viewStyle}>
     <NativeTextInput style={inputStyle} {...props} />
     {errors && (<ErrorText>{errors}</ErrorText>)}
   </View>;

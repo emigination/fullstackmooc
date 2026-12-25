@@ -2,7 +2,7 @@ import { useQuery } from '@apollo/client/react';
 
 import { GET_REPOSITORIES } from '../graphql/queries';
 
-const useRepositories = (order) => {
+const useRepositories = (order, searchKeyword) => {
   let orderBy = 'CREATED_AT'
   let orderDirection = 'DESC'
   switch (order) {
@@ -15,7 +15,12 @@ const useRepositories = (order) => {
       break;
     default:
   }
-  const { data, loading } = useQuery(GET_REPOSITORIES, { variables: { orderBy: orderBy, orderDirection: orderDirection }, fetchPolicy: 'cache-and-network' });
+  const { data, loading } = useQuery(
+    GET_REPOSITORIES, {
+      variables: { orderBy, orderDirection, searchKeyword },
+      fetchPolicy: 'cache-and-network'
+    }
+  );
 
   return { repositories: data?.repositories, loading, refetch: data?.refetch };
 };
