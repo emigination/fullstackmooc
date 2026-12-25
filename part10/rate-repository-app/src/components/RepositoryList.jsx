@@ -17,12 +17,13 @@ const styles = StyleSheet.create({
   },
 });
 
+const orderTextbyOrderName = {
+  latest: 'Latest',
+  highest_rated: 'Highest rated',
+  lowest_rated: 'Lowest rated'
+}
+
 const MenuAnchor = ({ openMenu, order, setOrder }) => {
-  const orderTextbyOrderName = {
-    latest: 'Latest',
-    highest_rated: 'Highest rated',
-    lowest_rated: 'Lowest rated'
-  }
   return <View style={styles.listHeader}>
     <Text>Order:</Text>
     <Button onPress={openMenu}>{orderTextbyOrderName[order]} ▼</Button>
@@ -40,28 +41,17 @@ const HeaderComponent = ({order, setOrder}) => {
 
   return <Menu key={menuKey} visible={menuOpen} onDismiss={closeMenu} mode='flat'
           anchor={<MenuAnchor openMenu={openMenu} order={order} setOrder={setOrder} />}>
-      <Menu.Item
+    {Object.entries(orderTextbyOrderName).map(([orderName, orderText]) =>{
+      return <Menu.Item
         onPress={() => {
-          setOrder('latest');
+          setOrder(orderName);
           closeMenu();
         }}
-        title="Latest"
+        title={orderText}
+        key={orderName}
       />
-      <Menu.Item
-        onPress={() => {
-          setOrder('highest_rated');
-          closeMenu();
-        }}
-        title="Highest rated"
-      />
-      <Menu.Item
-        onPress={() => {
-          setOrder('lowest_rated');
-          closeMenu();
-        }}
-        title="Lowest rated"
-      />
-    </Menu>
+    })}
+  </Menu>
 }
 
 const ItemSeparator = () => <View style={styles.separator} />;
