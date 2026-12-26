@@ -6,6 +6,7 @@ import AppBar from './AppBar';
 import RepositoryView from './RepositoryView';
 import NewReview from './NewReview';
 import SignUp from './SignUp';
+import MyReviews from './MyReviews';
 
 const styles = StyleSheet.create({
   container: {
@@ -25,6 +26,7 @@ const Main = () => {
         <Route path='/new-review' element={<NewReview />} />
         <Route path='*' element={<Navigate to='/' replace />} />
         <Route path='/:id' element={<RepositoryView />} />
+        <Route path='/my-reviews' element={<MyReviews />} />
       </Routes>
     </View>
   );

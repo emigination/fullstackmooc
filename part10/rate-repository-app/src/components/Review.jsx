@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
 
 
 const Review = ({ review }) => {
- return (
+  const titleText = review.user ? review.user.username : review.repository.fullName
+  return (
     <View style={styles.container}>
       <View>
         <View style={styles.rating}>
@@ -41,7 +42,7 @@ const Review = ({ review }) => {
         </View>
       </View>
       <View style={styles.rightColumn}>
-        <Text fontWeight='bold'>{review.user.username}</Text>
+        <Text fontWeight='bold'>{titleText}</Text>
         <Text>{formatDate(review.createdAt)}</Text>
         <View style={styles.text}>
           <Text>{review.text}</Text>

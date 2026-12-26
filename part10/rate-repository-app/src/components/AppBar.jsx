@@ -54,6 +54,7 @@ const AppBar = () => {
         {user ? (
           <>
             <AppBarTab title='Write a review' route='/new-review' />
+            <AppBarTab title='My reviews' route='/my-reviews' />
             <SignOutButton />
           </>
         ) : (

@@ -7,11 +7,9 @@ import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem';
 import TextInput from './TextInput';
 import TextInputLabel from './TextInputLabel';
+import ItemSeparator from './ItemSeparator';
 
 const styles = StyleSheet.create({
-  separator: {
-    height: 4,
-  },
    listHeader: {
     margin: 2,
     padding: 2,
@@ -74,8 +72,6 @@ const HeaderComponent = ({order, setOrder, setSearchKeyword}) => {
     </View>
   )
 }
-
-const ItemSeparator = () => <View style={styles.separator} />;
 
 export const RepositoryListContainer = ({repositories, order, setOrder, setSearchKeyword}) => {
   const repositoryNodes = repositories?.edges ? repositories.edges.map(edge => edge.node) : [];
