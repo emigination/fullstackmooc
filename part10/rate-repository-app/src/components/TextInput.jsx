@@ -24,10 +24,7 @@ const TextInput = ({ errors, style, flexDirection, ...props }) => {
     errors && styles.error,
     style
   ];
-  const viewStyle = []
-  if (flexDirection === 'row') {
-    viewStyle.push({ flex: 1 })
-  }
+  const viewStyle = [flexDirection === 'row' && { flex: 1 }]
 
   return <View style={viewStyle}>
     <NativeTextInput style={inputStyle} {...props} />

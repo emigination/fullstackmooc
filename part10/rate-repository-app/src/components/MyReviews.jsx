@@ -4,7 +4,7 @@ import { GET_CURRENT_USER } from '../graphql/queries';
 import Review from './Review';
 
 const MyReviews = () => {
-  const { data, loading } = useQuery(GET_CURRENT_USER, { variables: { includeReviews: true }, fetchPolicy: 'cache-and-network' });
+  const { data, loading, refetch } = useQuery(GET_CURRENT_USER, { variables: { includeReviews: true }, fetchPolicy: 'cache-and-network' });
   if (loading) return <></>
   const reviews = data.me.reviews.edges.map(edge => edge.node);
 
@@ -13,7 +13,7 @@ const MyReviews = () => {
   return (
     <FlatList
       data={reviews}
-      renderItem={({ item }) => <Review review={item} />}
+      renderItem={({ item }) => <Review review={item} view='my_reviews' refetch={refetch}/>}
       keyExtractor={({ id }) => id}
     />
   );

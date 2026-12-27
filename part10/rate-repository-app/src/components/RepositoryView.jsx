@@ -15,7 +15,7 @@ const RepositoryView = () => {
   return (
     <FlatList
       data={reviews}
-      renderItem={({ item }) => <Review review={item} />}
+      renderItem={({ item }) => <Review review={item} view='repository'/>}
       keyExtractor={({ id }) => id}
       ListHeaderComponent={() => <RepositoryItem repository={data.repository} renderLink />}
     />

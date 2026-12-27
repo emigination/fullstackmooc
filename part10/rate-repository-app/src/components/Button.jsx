@@ -9,7 +9,8 @@ const styles = StyleSheet.create({
 });
 
 const Button = (props) => {
-  return <View style={styles.button}><NativeButton color={theme.colors.primary} {...props} /></View>;
+  const color = props.color || theme.colors.primary
+  return <View style={styles.button}><NativeButton color={color} {...props} /></View>;
 };
 
 export default Button;
