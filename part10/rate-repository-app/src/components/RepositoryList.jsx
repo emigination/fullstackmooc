@@ -94,6 +94,7 @@ export const RepositoryListContainer = ({repositories, order, setOrder, setSearc
           </Pressable>
         )
       }}
+      ListFooterComponent={ItemSeparator}
     />
   );
 };

@@ -21,7 +21,7 @@ export const GET_REPOSITORIES = gql`
 `;
 
 export const GET_REPOSITORY = gql`
-  query Repository($id: ID!) {
+  query Repository($id: ID!, $first: Int = 5, $after: String = "") {
     repository(id: $id) {
       description
       forksCount
@@ -32,7 +32,7 @@ export const GET_REPOSITORY = gql`
       ratingAverage
       stargazersCount
       url
-      reviews {
+      reviews(first: $first, after: $after) {
         edges {
           node {
             id
@@ -44,6 +44,12 @@ export const GET_REPOSITORY = gql`
               username
             }
           }
+          cursor
+        }
+        pageInfo {
+          endCursor
+          startCursor
+          hasNextPage
         }
       }
     }

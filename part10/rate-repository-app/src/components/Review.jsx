@@ -41,7 +41,7 @@ const ActionButtons = ({ review, refetch }) => {
   const onDelete =  async () => {
     try {
       const { data, errors } = await deleteReview(review.id);
-      if (errors && errors.length > 0) console.log(errors.map((error) => error.message));
+      if (errors && errors.length) console.log(errors.map((error) => error.message));
       if (data.deleteReview) {
         refetch()
       }

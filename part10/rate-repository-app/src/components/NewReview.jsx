@@ -70,7 +70,7 @@ const NewReview = () => {
   const onSubmit = async ({ ownerName, repositoryName, rating, reviewText: text }) => {
     try {
       const { data, errors } = await createReview({ ownerName, repositoryName, rating, text });
-      if (errors && errors.length > 0) console.log(errors.map((error) => error.message));
+      if (errors && errors.length) console.log(errors.map((error) => error.message));
       const repositoryId = data?.createReview?.repositoryId
       if (repositoryId) navigate(`/${repositoryId}`)
     } catch (e) {
